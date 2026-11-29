@@ -160,6 +160,8 @@ a.paper__title:hover { color: var(--s-accent); }
 .facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; }
 .facts dt { color: var(--s-mute); }
 .facts dd { margin: 0; color: var(--s-strong); }
+.grant + .grant { margin-top: 8px; }
+.grant__title { display: block; font-size: 14px; font-style: italic; color: var(--s-mute); }
 .prose { max-width: 66ch; }
 .prose h2 { margin: 28px 0 8px; }
 .path { padding: 18px 0; border-top: 1px solid var(--s-rule); }

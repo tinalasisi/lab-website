@@ -349,18 +349,13 @@ declare module 'astro:content' {
 };
 };
 "projects": {
-"accountable-ai-data-analysis": {
-	id: "accountable-ai-data-analysis";
+"ai-tools-for-data-analysis": {
+	id: "ai-tools-for-data-analysis";
   collection: "projects";
   data: InferEntrySchema<"projects">
 };
 "dog-hair-atlas": {
 	id: "dog-hair-atlas";
-  collection: "projects";
-  data: InferEntrySchema<"projects">
-};
-"human-centered-ai-data-analysis": {
-	id: "human-centered-ai-data-analysis";
   collection: "projects";
   data: InferEntrySchema<"projects">
 };

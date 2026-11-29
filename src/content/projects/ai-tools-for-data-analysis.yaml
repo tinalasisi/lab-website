@@ -1,0 +1,19 @@
+title: "AI tools for data analysis in research and teaching"
+order: 0
+status: "active"
+summary: "We are building AI tools that help people analyze data, in research and in the classroom, while keeping a record of what the tools did and why, so the results can be checked."
+topics:
+  - "ai-data-analysis"
+people:
+  - "tina-lasisi"
+grants:
+  - funder: "Amazon Research Award (AWS Agentic AI)"
+    title: "Accountable Agentic Data Analysis with Co-Evolving Data-and-Knowledge Graphs"
+    start: 2026
+    end: 2027
+    role: "Principal investigator"
+  - funder: "University of Michigan Strategic Initiative Fund"
+    title: "Mi DuRAG: Human-Centered AI for Data Analysis in Research and Education"
+    start: 2026
+    end: 2028
+    role: "Co-principal investigator"

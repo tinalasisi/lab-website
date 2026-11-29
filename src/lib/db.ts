@@ -66,9 +66,6 @@ export function homePapers(papers: Paper[]) {
 
 export const isActive = (p: Project) => p.data.status === "active";
 
-// "Leakey Foundation, 2026–2028", or nothing for a project without a grant.
-export function support(p: Project): string | undefined {
-  if (!p.data.funder) return undefined;
-  const span = p.data.start && p.data.end ? `, ${p.data.start}–${p.data.end}` : "";
-  return `${p.data.funder}${span}`;
-}
+// One line per grant: "Leakey Foundation, 2026–2028". Empty for a project without a grant.
+export const support = (p: Project): string[] =>
+  p.data.grants.map((g) => `${g.funder}, ${g.start}–${g.end}`);

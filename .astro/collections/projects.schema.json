@@ -35,20 +35,35 @@
           },
           "default": []
         },
-        "funder": {
-          "type": "string"
-        },
-        "grant_title": {
-          "type": "string"
-        },
-        "start": {
-          "type": "number"
-        },
-        "end": {
-          "type": "number"
-        },
-        "role": {
-          "type": "string"
+        "grants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "funder": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "start": {
+                "type": "number"
+              },
+              "end": {
+                "type": "number"
+              },
+              "role": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "funder",
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
         },
         "url": {
           "type": "string"

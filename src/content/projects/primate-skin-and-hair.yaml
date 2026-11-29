@@ -6,8 +6,9 @@ topics:
   - "comparative"
 people:
   - "tina-lasisi"
-funder: "Leakey Foundation"
-grant_title: "Comparative primate phenomics approach to the evolution of integumentary modularity"
-start: 2026
-end: 2028
-role: "Principal investigator"
+grants:
+  - funder: "Leakey Foundation"
+    title: "Comparative primate phenomics approach to the evolution of integumentary modularity"
+    start: 2026
+    end: 2028
+    role: "Principal investigator"

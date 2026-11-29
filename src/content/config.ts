@@ -62,12 +62,18 @@ const projects = defineCollection({
     summary: z.string(),
     topics: z.array(z.string()).default([]),
     people: z.array(z.string()).default([]),
-    funder: z.string().optional(),
-    // The official title of the grant, shown as a detail.
-    grant_title: z.string().optional(),
-    start: z.number().optional(),
-    end: z.number().optional(),
-    role: z.string().optional(),
+    // One project can be supported by several grants. `title` is the grant's official title.
+    grants: z
+      .array(
+        z.object({
+          funder: z.string(),
+          title: z.string().optional(),
+          start: z.number(),
+          end: z.number(),
+          role: z.string().optional(),
+        })
+      )
+      .default([]),
     url: z.string().optional(),
     url_label: z.string().optional(),
   }),
