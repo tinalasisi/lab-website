@@ -35,6 +35,9 @@
         "photo": {
           "type": "string"
         },
+        "url": {
+          "type": "string"
+        },
         "cite_as": {
           "type": "string"
         },

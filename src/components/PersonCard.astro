@@ -1,12 +1,13 @@
 ---
 // A person in a photo grid. People without a photo yet get the lab mark.
 import type { Person } from "../lib/db";
-interface Props { person: Person; link?: boolean; }
-const { person, link = true } = Astro.props;
+interface Props { person: Person; href?: string; }
+const { person, href } = Astro.props;
 const p = person.data;
-const Tag = link ? "a" : "div";
+const Tag = href ? "a" : "div";
+const external = href?.startsWith("http");
 ---
-<Tag class="person" href={link ? `/people/${person.id}/` : undefined}>
+<Tag class="person" href={href} rel={external ? "noopener" : undefined}>
   <div class="person__photo">
     {p.photo
       ? <img class="photo" src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width="512" height="512" />

@@ -12,6 +12,8 @@ const people = defineCollection({
     status: z.enum(["current", "alumni"]),
     order: z.number().default(999),
     photo: z.string().optional(),
+    // An outside page to link to, for collaborators who have no page on this site.
+    url: z.string().optional(),
     // How the person appears in author lists, e.g. "Pryor, Y." Links their papers to them.
     cite_as: z.string().optional(),
     topics: z.array(z.string()).default([]),

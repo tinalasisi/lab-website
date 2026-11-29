@@ -150,11 +150,6 @@ declare module 'astro:content' {
   collection: "grants";
   data: InferEntrySchema<"grants">
 };
-"genetic-architecture-of-human-hair": {
-	id: "genetic-architecture-of-human-hair";
-  collection: "grants";
-  data: InferEntrySchema<"grants">
-};
 "human-centered-ai-for-data-analysis": {
 	id: "human-centered-ai-for-data-analysis";
   collection: "grants";
@@ -162,11 +157,6 @@ declare module 'astro:content' {
 };
 "primate-phenomics-integumentary-modularity": {
 	id: "primate-phenomics-integumentary-modularity";
-  collection: "grants";
-  data: InferEntrySchema<"grants">
-};
-"scalp-hair-thermoregulation-fieldwork": {
-	id: "scalp-hair-thermoregulation-fieldwork";
   collection: "grants";
   data: InferEntrySchema<"grants">
 };
@@ -264,6 +254,16 @@ declare module 'astro:content' {
   collection: "people";
   data: InferEntrySchema<"people">
 };
+"claire-chen": {
+	id: "claire-chen";
+  collection: "people";
+  data: InferEntrySchema<"people">
+};
+"daniel-promislow": {
+	id: "daniel-promislow";
+  collection: "people";
+  data: InferEntrySchema<"people">
+};
 "elena-ruiz": {
 	id: "elena-ruiz";
   collection: "people";
@@ -346,6 +346,11 @@ declare module 'astro:content' {
 };
 "tina-lasisi": {
 	id: "tina-lasisi";
+  collection: "people";
+  data: InferEntrySchema<"people">
+};
+"tom-murdy": {
+	id: "tom-murdy";
   collection: "people";
   data: InferEntrySchema<"people">
 };

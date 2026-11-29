@@ -42,9 +42,14 @@ export function topicsOf(person: Person, papers: Paper[]): string[] {
   return [...new Set([...own, ...fromPapers])];
 }
 
-// People get their own page if they are current, or if they wrote a paper with the lab.
+// People get their own page if they are a current lab member, or if they wrote a paper with the lab.
+// Outside collaborators without a lab paper do not; they can link out instead.
 export const hasPage = (person: Person, papers: Paper[]) =>
-  isCurrent(person) || papersBy(person, papers).length > 0;
+  (isCurrent(person) && isMember(person)) || papersBy(person, papers).length > 0;
+
+// Where a person's name should link: their page here, their outside page, or nowhere.
+export const personHref = (person: Person, papers: Paper[]) =>
+  hasPage(person, papers) ? `/people/${person.id}/` : person.data.url;
 
 // Author name -> person, for linking author lists.
 export function authorIndex(people: Person[], papers: Paper[]) {

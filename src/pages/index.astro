@@ -41,7 +41,7 @@ const latest = news.slice(0, 4);
   <section class="sec sec--ruled">
     <div class="wrap"><div class="sec__body">
       <div class="sec-head"><h2>People</h2><a class="more" href="/people/">All lab members</a></div>
-      <div class="people">{current.map((p) => <PersonCard person={p} />)}</div>
+      <div class="people">{current.map((p) => <PersonCard person={p} href={`/people/${p.id}/`} />)}</div>
     </div></div>
   </section>
 

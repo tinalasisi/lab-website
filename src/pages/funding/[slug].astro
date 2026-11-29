@@ -2,7 +2,7 @@
 // One funded project.
 import Base from "../../layouts/Base.astro";
 import TopicLinks from "../../components/TopicLinks.astro";
-import { loadAll, years, hasPage } from "../../lib/db";
+import { loadAll, years, personHref } from "../../lib/db";
 
 export async function getStaticPaths() {
   const { grants } = await loadAll();
@@ -26,7 +26,7 @@ const team = g.people.map((s) => people.find((p) => p.id === s)).filter(Boolean)
         <dt>Funder</dt><dd>{g.funder}</dd>
         <dt>Years</dt><dd>{years(grant)}</dd>
         <dt>Role</dt><dd>{g.role}</dd>
-        {team.length > 0 && (<><dt>People</dt><dd>{team.map((p, i) => <>{i > 0 && ", "}{hasPage(p, papers) ? <a href={`/people/${p.id}/`}>{p.data.name}</a> : p.data.name}</>)}</dd></>)}
+        {team.length > 0 && (<><dt>People</dt><dd>{team.map((p, i) => <>{i > 0 && ", "}{personHref(p, papers) ? <a href={personHref(p, papers)}>{p.data.name}</a> : p.data.name}</>)}</dd></>)}
         {g.topics.length > 0 && (<><dt>Topics</dt><dd><TopicLinks ids={g.topics} topics={topics} /></dd></>)}
       </dl>
       {g.status === "active" && <p style="margin-top: 28px">Interested in this project? See <a href="/join/">ways to work with us</a>.</p>}

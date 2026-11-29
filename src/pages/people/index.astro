@@ -3,7 +3,7 @@
 import Base from "../../layouts/Base.astro";
 import PersonCard from "../../components/PersonCard.astro";
 import { groupLabels } from "../../data/site";
-import { loadAll, isMember, isCurrent, hasPage } from "../../lib/db";
+import { loadAll, isMember, isCurrent, personHref } from "../../lib/db";
 
 const { people, papers } = await loadAll();
 // Current members in one grid, in order of seniority; each card carries its own role.
@@ -16,11 +16,11 @@ const alumni = people.filter((p) => !isCurrent(p));
     <header class="page-head"><h1>People</h1></header>
 
     <section class="sec">
-      <div class="people">{members.map((p) => <PersonCard person={p} />)}</div>
+      <div class="people">{members.map((p) => <PersonCard person={p} href={personHref(p, papers)} />)}</div>
       {collaborators.length > 0 && (
         <>
           <h2 class="ui group-label">{groupLabels.collaborator}</h2>
-          <div class="people">{collaborators.map((p) => <PersonCard person={p} />)}</div>
+          <div class="people">{collaborators.map((p) => <PersonCard person={p} href={personHref(p, papers)} />)}</div>
         </>
       )}
     </section>
@@ -30,7 +30,7 @@ const alumni = people.filter((p) => !isCurrent(p));
       <ul class="rows">
         {alumni.map((p) => (
           <li class="row-split">
-            <span>{hasPage(p, papers) ? <a href={`/people/${p.id}/`}>{p.data.name}</a> : p.data.name}</span>
+            <span>{personHref(p, papers) ? <a href={personHref(p, papers)}>{p.data.name}</a> : p.data.name}</span>
             <span class="aside">{p.data.role}{p.data.detail && `, ${p.data.detail}`}</span>
           </li>
         ))}
