@@ -3,6 +3,7 @@ role: "Master's student, Data Science"
 group: "grad"
 status: "current"
 order: 4
+photo: "/assets/team/virum.jpg"
 cite_as: "Ranka, V."
 topics:
   - "vitamin-d"
