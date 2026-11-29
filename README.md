@@ -23,7 +23,7 @@ One small YAML file per record. The fields are defined and checked in `src/conte
 | `people/` | A lab member, collaborator or alum | `status: current` puts a lab member on the home page; `status: alumni` moves them to the alumni list. `cite_as` ("Pryor, Y.") links their papers to them. |
 | `papers/` | A publication | `featured: true` surfaces it on the home page. |
 | `topics/` | A research topic, which is also a tag | Each belongs to one of four themes. |
-| `grants/` | An **awarded** grant | No amount field exists, on purpose. Pending and in-preparation grants never get a record. |
+| `projects/` | A specific effort with a team, in plain words | The grant is a detail on the project (`funder`, `grant_title`, years). Awarded grants only; no amount field exists, on purpose; nothing pending or in preparation. A project without a grant is fine. |
 | `news/` | A dated one-line item | Empty for now. Home shows news once there is any. |
 
 Words that are not records (the intro, the four themes, the "Work with us" text) live in
@@ -33,13 +33,13 @@ Words that are not records (the intro, the four themes, the "Work with us" text)
 
 | Page | Rule |
 |---|---|
-| Home | Current lab members; featured papers (or the three most recent); active grants, or the latest news once there is some |
+| Home | Current lab members; featured papers (or the three most recent); active projects, or the latest news once there is some |
 | People | Current members in order of seniority, then collaborators, then alumni as a list |
 | A person | Current members, plus anyone who wrote a paper with the lab, get their own page |
 | Publications | Every paper, by year |
-| Research and topic pages | Everything carrying that topic's tag |
-| Funding | Active grants first, then earlier ones |
-| Work with us | The ways in, plus the active grants |
+| Research and topic pages | Everything carrying that topic's tag, including its projects |
+| A project | Its own short page; there is no Projects item in the menu, on purpose |
+| Work with us | The ways in, plus the active projects |
 
 The rules live in `src/lib/db.ts`.
 
@@ -58,3 +58,6 @@ The rules live in `src/lib/db.ts`.
 
 Brand colors and fonts come from `src/styles/tokens.css`. Page styles, including the light and
 dark values, are in `src/styles/site.css`. The toggle in the header cycles system, light and dark.
+
+Topics and projects are different things: a topic is a lasting area of research; a project is
+something happening now. If a project would have the same title as a topic, it is not a project.

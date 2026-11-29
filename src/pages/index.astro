@@ -4,13 +4,14 @@ import Base from "../layouts/Base.astro";
 import PersonCard from "../components/PersonCard.astro";
 import PaperItem from "../components/PaperItem.astro";
 import { site, themes } from "../data/site";
-import { loadAll, isMember, isCurrent, homePapers, authorIndex, years } from "../lib/db";
+import ProjectItem from "../components/ProjectItem.astro";
+import { loadAll, isMember, isCurrent, homePapers, authorIndex, isActive } from "../lib/db";
 
-const { people, papers, topics, grants, news } = await loadAll();
+const { people, papers, projects, news } = await loadAll();
 const current = people.filter((p) => isMember(p) && isCurrent(p));
 const authors = authorIndex(people, papers);
 const featured = homePapers(papers);
-const active = grants.filter((g) => g.data.status === "active");
+const active = projects.filter(isActive);
 const latest = news.slice(0, 4);
 ---
 <Base>
@@ -58,15 +59,8 @@ const latest = news.slice(0, 4);
         </div>
       ) : (
         <div>
-          <div class="sec-head"><h2>Funded projects</h2><a class="more" href="/funding/">All funding</a></div>
-          <ul class="rows">
-            {active.map((g) => (
-              <li>
-                <a class="record__title" href={`/funding/${g.id}/`}>{g.data.title}</a>
-                <div class="record__meta">{g.data.funder}, {years(g)}</div>
-              </li>
-            ))}
-          </ul>
+          <div class="sec-head"><h2>Current projects</h2><a class="more" href="/research/">All research</a></div>
+          <ul class="rows">{active.map((p) => <ProjectItem project={p} />)}</ul>
         </div>
       )}
     </div></div>

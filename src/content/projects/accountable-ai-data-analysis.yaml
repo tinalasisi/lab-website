@@ -1,0 +1,13 @@
+title: "Accountable AI agents for data analysis"
+order: 0
+status: "active"
+summary: "We are building AI tools that carry out data analyses while keeping a record of what they did and why, so that a researcher can check the result."
+topics:
+  - "ai-data-analysis"
+people:
+  - "tina-lasisi"
+funder: "Amazon Research Award (AWS Agentic AI)"
+grant_title: "Accountable Agentic Data Analysis with Co-Evolving Data-and-Knowledge Graphs"
+start: 2026
+end: 2027
+role: "Principal investigator"

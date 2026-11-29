@@ -118,6 +118,9 @@ h3.h { font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--s-stron
 .topic-list li { padding: 10px 0; border-top: 1px solid var(--s-rule); }
 .topic-list a { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
 .topic-list span { display: block; font-size: 15px; }
+.topic-list .topic-projects { margin-top: 6px; padding-left: 14px; border-left: 2px solid var(--s-accent); }
+.topic-list .topic-projects .ui { font-size: 11px; color: var(--s-mute); }
+.topic-list .topic-projects a { display: block; font-family: var(--font-body); font-weight: 600; font-size: 15px; }
 
 /* ---------- People ---------- */
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; }

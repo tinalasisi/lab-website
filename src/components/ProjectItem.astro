@@ -1,0 +1,14 @@
+---
+// One project in a list: plain title, optional summary, and who supports it.
+import type { Project } from "../lib/db";
+import { support } from "../lib/db";
+interface Props { project: Project; summary?: boolean; }
+const { project, summary = false } = Astro.props;
+const by = support(project);
+---
+<li>
+  <a class="record__title" href={`/projects/${project.id}/`}>{project.data.title}</a>
+  {summary && <div class="record__meta">{project.data.summary}</div>}
+  {by && <div class="record__meta mute">Supported by {by}</div>}
+  {project.data.status === "completed" && <div class="record__meta mute">Completed</div>}
+</li>

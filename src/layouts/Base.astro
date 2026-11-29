@@ -7,7 +7,7 @@ import { site } from "../data/site";
 export interface Props {
   title?: string;
   description?: string;
-  current?: "research" | "people" | "publications" | "funding" | "join";
+  current?: "research" | "people" | "publications" | "join";
 }
 const { title, description = site.intro, current } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
@@ -15,7 +15,6 @@ const nav = [
   { key: "research", label: "Research", href: "/research/" },
   { key: "people", label: "People", href: "/people/" },
   { key: "publications", label: "Publications", href: "/publications/" },
-  { key: "funding", label: "Funding", href: "/funding/" },
   { key: "join", label: "Work with us", href: "/join/" },
 ];
 ---

@@ -1,0 +1,14 @@
+title: "A quantitative atlas of dog hair"
+order: 3
+status: "active"
+summary: "With the Dog Aging Project, we are measuring hair from dogs of many breeds and ages. Because the same dogs are sampled year after year, the collection can show how hair changes with age as well as how it differs between breeds."
+topics:
+  - "comparative"
+  - "hair-morphology"
+people:
+  - "tina-lasisi"
+  - "tom-murdy"
+  - "claire-chen"
+  - "daniel-promislow"
+url: "https://lasisilab.github.io/dog-hair-atlas/"
+url_label: "Project site"

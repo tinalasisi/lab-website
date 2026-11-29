@@ -1,5 +1,5 @@
 // The site's five databases. One small YAML file per record.
-// Pages never hard-code people, papers, topics or grants: they read these.
+// Pages never hard-code people, papers, topics or projects: they read these.
 import { defineCollection, z } from "astro:content";
 
 const people = defineCollection({
@@ -50,21 +50,26 @@ const topics = defineCollection({
   }),
 });
 
-// Awarded grants only. There is deliberately no amount field, and pending or
-// in-preparation grants never get a record.
-const grants = defineCollection({
+// Current and past projects: specific efforts with a team and usually a funder.
+// A project names what is being done in plain words. The grant is a detail on it:
+// awarded grants only, no amount field on purpose, and nothing pending or in preparation.
+const projects = defineCollection({
   type: "data",
   schema: z.object({
     title: z.string(),
-    funder: z.string(),
-    start: z.number(),
-    end: z.number(),
     order: z.number().default(999),
-    role: z.string(),
-    status: z.enum(["active", "ended"]),
+    status: z.enum(["active", "completed"]),
+    summary: z.string(),
     topics: z.array(z.string()).default([]),
     people: z.array(z.string()).default([]),
-    summary: z.string().optional(),
+    funder: z.string().optional(),
+    // The official title of the grant, shown as a detail.
+    grant_title: z.string().optional(),
+    start: z.number().optional(),
+    end: z.number().optional(),
+    role: z.string().optional(),
+    url: z.string().optional(),
+    url_label: z.string().optional(),
   }),
 });
 
@@ -78,4 +83,4 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { people, papers, topics, grants, news };
+export const collections = { people, papers, topics, projects, news };

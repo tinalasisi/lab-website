@@ -1,11 +1,12 @@
 ---
-// Work with us: the ways in, by who is asking, tied to what the lab is funded to do.
+// Work with us: the ways in, by who is asking, next to the projects someone could join.
 import Base from "../layouts/Base.astro";
 import { site, paths } from "../data/site";
-import { loadAll, years } from "../lib/db";
+import ProjectItem from "../components/ProjectItem.astro";
+import { loadAll, isActive } from "../lib/db";
 
-const { grants } = await loadAll();
-const active = grants.filter((g) => g.data.status === "active");
+const { projects } = await loadAll();
+const active = projects.filter(isActive);
 const [user, domain] = site.email.split("@");
 ---
 <Base title="Work with us" current="join">
@@ -23,15 +24,8 @@ const [user, domain] = site.email.split("@");
       ))}
     </section>
     <section class="sec">
-      <div class="sec-head"><h2>What we are funded to do right now</h2><a class="more" href="/funding/">All funding</a></div>
-      <ul class="rows">
-        {active.map((g) => (
-          <li>
-            <a class="record__title" href={`/funding/${g.id}/`}>{g.data.title}</a>
-            <div class="record__meta">{g.data.funder}, {years(g)}</div>
-          </li>
-        ))}
-      </ul>
+      <div class="sec-head"><h2>What we are working on now</h2><a class="more" href="/research/">All research</a></div>
+      <ul class="rows">{active.map((p) => <ProjectItem project={p} summary />)}</ul>
     </section>
     <section class="sec">
       <div class="sec-head"><h2>Contact</h2></div>

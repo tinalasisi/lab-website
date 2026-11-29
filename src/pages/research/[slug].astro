@@ -2,15 +2,16 @@
 // One topic. Everything tagged with it shows up here.
 import Base from "../../layouts/Base.astro";
 import PaperItem from "../../components/PaperItem.astro";
+import ProjectItem from "../../components/ProjectItem.astro";
 import { themes } from "../../data/site";
-import { loadAll, topicsOf, authorIndex, personHref, isCurrent, years } from "../../lib/db";
+import { loadAll, topicsOf, authorIndex, personHref, isCurrent } from "../../lib/db";
 
 export async function getStaticPaths() {
   const { topics } = await loadAll();
   return topics.map((t) => ({ params: { slug: t.id }, props: { id: t.id } }));
 }
 const { id } = Astro.props;
-const { people, papers, topics, grants } = await loadAll();
+const { people, papers, topics, projects } = await loadAll();
 const topic = topics.find((t) => t.id === id)!;
 const theme = themes.find((t) => t.key === topic.data.theme)!;
 const authors = authorIndex(people, papers);
@@ -18,7 +19,7 @@ const tagged = people.filter((p) => topicsOf(p, papers).includes(id));
 const now = tagged.filter(isCurrent);
 const past = tagged.filter((p) => !isCurrent(p));
 const myPapers = papers.filter((p) => p.data.topics.includes(id));
-const myGrants = grants.filter((g) => g.data.topics.includes(id));
+const myProjects = projects.filter((p) => p.data.topics.includes(id));
 const href = (p: (typeof people)[number]) => personHref(p, papers);
 ---
 <Base title={topic.data.name} description={topic.data.summary} current="research">
@@ -28,6 +29,13 @@ const href = (p: (typeof people)[number]) => personHref(p, papers);
       <h1>{topic.data.name}</h1>
       <p class="lead">{topic.data.summary}</p>
     </header>
+
+    {myProjects.length > 0 && (
+      <section class="sec">
+        <div class="sec-head"><h2>Projects</h2></div>
+        <ul class="rows">{myProjects.map((p) => <ProjectItem project={p} summary />)}</ul>
+      </section>
+    )}
 
     {tagged.length > 0 && (
       <section class="sec">
@@ -46,19 +54,6 @@ const href = (p: (typeof people)[number]) => personHref(p, papers);
       </section>
     )}
 
-    {myGrants.length > 0 && (
-      <section class="sec">
-        <div class="sec-head"><h2>Funding</h2></div>
-        <ul class="rows">
-          {myGrants.map((g) => (
-            <li>
-              <a class="record__title" href={`/funding/${g.id}/`}>{g.data.title}</a>
-              <div class="record__meta">{g.data.funder}, {years(g)}</div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
     <div class="sec"></div>
   </div>
 </Base>

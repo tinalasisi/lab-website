@@ -2,15 +2,17 @@
 // Research: the four themes, each with its topics.
 import Base from "../../layouts/Base.astro";
 import { themes } from "../../data/site";
-import { loadAll } from "../../lib/db";
+import { loadAll, isActive } from "../../lib/db";
 
-const { topics } = await loadAll();
+const { topics, projects } = await loadAll();
+// On this page a project is listed once, under its first topic. Topic pages list every project tagged with them.
+const current = (topicId: string) => projects.filter((p) => isActive(p) && p.data.topics[0] === topicId);
 ---
 <Base title="Research" current="research">
   <div class="wrap">
     <header class="page-head">
       <h1>Research</h1>
-      <p class="lead">Our work falls under four themes. Each topic below has its own page, with the people, papers and funding connected to it.</p>
+      <p class="lead">Our work falls under four themes. Each topic has its own page, with the people, papers and current projects connected to it.</p>
     </header>
     <section class="sec">
       {themes.map((t) => (
@@ -23,7 +25,12 @@ const { topics } = await loadAll();
             <p>{t.line}</p>
             <ul class="topic-list">
               {topics.filter((x) => x.data.theme === t.key).map((x) => (
-                <li><a href={`/research/${x.id}/`}>{x.data.name}</a><span>{x.data.summary}</span></li>
+                <li>
+                  <a href={`/research/${x.id}/`}>{x.data.name}</a><span>{x.data.summary}</span>
+                  {current(x.id).length > 0 && (
+                    <span class="topic-projects"><span class="ui">Current projects</span>{current(x.id).map((p) => <a href={`/projects/${p.id}/`}>{p.data.title}</a>)}</span>
+                  )}
+                </li>
               ))}
             </ul>
           </div>

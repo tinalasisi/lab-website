@@ -4,26 +4,26 @@ import { getCollection, type CollectionEntry } from "astro:content";
 export type Person = CollectionEntry<"people">;
 export type Paper = CollectionEntry<"papers">;
 export type Topic = CollectionEntry<"topics">;
-export type Grant = CollectionEntry<"grants">;
+export type Project = CollectionEntry<"projects">;
 
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
 
 export async function loadAll() {
   // The news database starts empty; only ask for it once it has records.
   const hasNews = Object.keys(import.meta.glob("../content/news/*.yaml")).length > 0;
-  const [people, papers, topics, grants, news] = await Promise.all([
+  const [people, papers, topics, projects, news] = await Promise.all([
     getCollection("people"),
     getCollection("papers"),
     getCollection("topics"),
-    getCollection("grants"),
+    getCollection("projects"),
     hasNews ? getCollection("news") : Promise.resolve([] as CollectionEntry<"news">[]),
   ]);
   people.sort(byOrder);
   papers.sort((a, b) => b.data.year - a.data.year || byOrder(a, b));
   topics.sort(byOrder);
-  grants.sort(byOrder);
+  projects.sort(byOrder);
   news.sort((a, b) => b.data.date.localeCompare(a.data.date));
-  return { people, papers, topics, grants, news };
+  return { people, papers, topics, projects, news };
 }
 
 // Lab members are everyone except outside collaborators.
@@ -64,4 +64,11 @@ export function homePapers(papers: Paper[]) {
   return (featured.length ? featured : papers).slice(0, 3);
 }
 
-export const years = (g: Grant) => `${g.data.start}–${g.data.end}`;
+export const isActive = (p: Project) => p.data.status === "active";
+
+// "Leakey Foundation, 2026–2028", or nothing for a project without a grant.
+export function support(p: Project): string | undefined {
+  if (!p.data.funder) return undefined;
+  const span = p.data.start && p.data.end ? `, ${p.data.start}–${p.data.end}` : "";
+  return `${p.data.funder}${span}`;
+}

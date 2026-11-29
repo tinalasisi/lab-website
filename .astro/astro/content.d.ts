@@ -144,24 +144,7 @@ declare module 'astro:content' {
 	};
 
 	type DataEntryMap = {
-		"grants": {
-"accountable-agentic-data-analysis": {
-	id: "accountable-agentic-data-analysis";
-  collection: "grants";
-  data: InferEntrySchema<"grants">
-};
-"human-centered-ai-for-data-analysis": {
-	id: "human-centered-ai-for-data-analysis";
-  collection: "grants";
-  data: InferEntrySchema<"grants">
-};
-"primate-phenomics-integumentary-modularity": {
-	id: "primate-phenomics-integumentary-modularity";
-  collection: "grants";
-  data: InferEntrySchema<"grants">
-};
-};
-"news": Record<string, {
+		"news": Record<string, {
   id: string;
   collection: "news";
   data: InferEntrySchema<"news">;
@@ -363,6 +346,28 @@ declare module 'astro:content' {
 	id: "yemko-pryor";
   collection: "people";
   data: InferEntrySchema<"people">
+};
+};
+"projects": {
+"accountable-ai-data-analysis": {
+	id: "accountable-ai-data-analysis";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"dog-hair-atlas": {
+	id: "dog-hair-atlas";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"human-centered-ai-data-analysis": {
+	id: "human-centered-ai-data-analysis";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"primate-skin-and-hair": {
+	id: "primate-skin-and-hair";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
 };
 };
 "topics": {
