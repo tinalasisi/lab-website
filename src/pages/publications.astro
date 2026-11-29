@@ -1,0 +1,27 @@
+---
+// Publications: every paper in the database, by year.
+import Base from "../layouts/Base.astro";
+import PaperItem from "../components/PaperItem.astro";
+import { site } from "../data/site";
+import { loadAll, authorIndex } from "../lib/db";
+
+const { people, papers, topics } = await loadAll();
+const authors = authorIndex(people, papers);
+const yearsList = [...new Set(papers.map((p) => p.data.year))];
+---
+<Base title="Publications" current="publications">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Publications</h1>
+      <p class="lead">Names of lab members link to their pages. The full record is on <a href={site.links.scholar} rel="noopener">Google Scholar</a> and <a href={site.links.orcid} rel="noopener">ORCID</a>.</p>
+    </header>
+    <section class="sec">
+      {yearsList.map((y) => (
+        <>
+          <h2 class="year">{y}</h2>
+          <ul class="rows">{papers.filter((p) => p.data.year === y).map((p) => <PaperItem paper={p} authors={authors} topics={topics} />)}</ul>
+        </>
+      ))}
+    </section>
+  </div>
+</Base>

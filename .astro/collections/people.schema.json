@@ -1,0 +1,68 @@
+{
+  "$ref": "#/definitions/people",
+  "definitions": {
+    "people": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string",
+          "enum": [
+            "pi",
+            "postdoc",
+            "staff",
+            "grad",
+            "undergrad",
+            "collaborator"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "current",
+            "alumni"
+          ]
+        },
+        "order": {
+          "type": "number",
+          "default": 999
+        },
+        "photo": {
+          "type": "string"
+        },
+        "cite_as": {
+          "type": "string"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "detail": {
+          "type": "string"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "group",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

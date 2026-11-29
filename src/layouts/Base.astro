@@ -1,83 +1,95 @@
 ---
-// Base layout — <html> shell, font + icon CDN links, theme bootstrap.
-// Pages render their content into <slot />. Mirrors the personal-website
-// Base.astro pattern (shared design system + pre-paint theme script).
+// Base layout: <html> shell, fonts, theme bootstrap, site header and footer.
+import "../styles/tokens.css";
+import "../styles/site.css";
+import { site } from "../data/site";
+
 export interface Props {
   title?: string;
   description?: string;
+  current?: "research" | "people" | "publications" | "funding" | "join";
 }
-const {
-  title = "Lasisi Lab",
-  description = "The Lasisi Lab studies the evolution and genetic basis of human phenotypic variation, with a focus on hair and pigmentation. University of Michigan.",
-} = Astro.props;
-
-import "../styles/tokens.css";
-import "../styles/lab.css";
+const { title, description = site.intro, current } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const nav = [
+  { key: "research", label: "Research", href: "/research/" },
+  { key: "people", label: "People", href: "/people/" },
+  { key: "publications", label: "Publications", href: "/publications/" },
+  { key: "funding", label: "Funding", href: "/funding/" },
+  { key: "join", label: "Work with us", href: "/join/" },
+];
 ---
 
-<!DOCTYPE html>
-<html lang="en" data-team-layout="grid">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
-    />
     <script is:inline>
-      /* Theme bootstrap — runs before paint to avoid FOUC.
-         Three states: "system" (follow OS), "light", "dark".
-         data-theme-pref drives the toggle icon; data-theme drives the CSS.
-         Matches the personal-website pattern (key: ll-theme). */
+      /* Theme bootstrap: runs before paint. Three states: system, light, dark.
+         data-theme-pref drives the toggle icon; data-theme drives the CSS. */
       (function () {
         const VALID = ["system", "light", "dark"];
         const urlParam = new URLSearchParams(location.search).get("theme");
-        let pref = VALID.includes(urlParam)
-          ? urlParam
-          : localStorage.getItem("ll-theme");
+        let pref = VALID.includes(urlParam) ? urlParam : localStorage.getItem("ll-theme");
         if (!VALID.includes(pref)) pref = "system";
-
         const mql = window.matchMedia("(prefers-color-scheme: dark)");
-        const resolve = (p) =>
-          p === "system" ? (mql.matches ? "dark" : "light") : p;
-
+        const resolve = (p) => (p === "system" ? (mql.matches ? "dark" : "light") : p);
         const apply = (p) => {
           document.documentElement.setAttribute("data-theme-pref", p);
           document.documentElement.setAttribute("data-theme", resolve(p));
           localStorage.setItem("ll-theme", p);
         };
         apply(pref);
-
         mql.addEventListener("change", () => {
-          if (
-            document.documentElement.getAttribute("data-theme-pref") ===
-            "system"
-          ) {
-            document.documentElement.setAttribute(
-              "data-theme",
-              mql.matches ? "dark" : "light"
-            );
+          if (document.documentElement.getAttribute("data-theme-pref") === "system") {
+            document.documentElement.setAttribute("data-theme", mql.matches ? "dark" : "light");
           }
         });
-
         window.cycleTheme = function () {
-          const cur =
-            document.documentElement.getAttribute("data-theme-pref") ||
-            "system";
-          const order = ["system", "light", "dark"];
-          apply(order[(order.indexOf(cur) + 1) % order.length]);
+          const cur = document.documentElement.getAttribute("data-theme-pref") || "system";
+          apply(VALID[(VALID.indexOf(cur) + 1) % VALID.length]);
         };
       })();
     </script>
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hd">
+      <div class="wrap hd__in">
+        <a class="hd__brand" href="/" aria-label="Lasisi Lab, home">
+          <img class="mark mark--light" src="/assets/mark-teal.png" alt="" width="30" height="30" />
+          <img class="mark mark--dark" src="/assets/mark-paper.png" alt="" width="30" height="30" />
+          <span class="hd__word">Lasisi Lab</span>
+        </a>
+        <nav class="hd__nav" aria-label="Primary">
+          {nav.map((n) => (
+            <a class="hd__link" href={n.href} aria-current={current === n.key ? "page" : undefined}>{n.label}</a>
+          ))}
+          <button class="theme-toggle" type="button" aria-label="Change color mode: system, light or dark" title="Change color mode" onclick="cycleTheme()">
+            <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="ft">
+      <div class="wrap ft__in">
+        <span class="ft__brand"><img src="/assets/mark-paper.png" alt="" width="26" height="26" /> © {new Date().getFullYear()} Lasisi Lab · University of Michigan</span>
+        <span class="ft__links">
+          <a href={site.links.github} rel="noopener">GitHub</a>
+          <a href={site.links.scholar} rel="noopener">Google Scholar</a>
+          <a href={site.links.bluesky} rel="noopener">Bluesky</a>
+          <a href="/join/">Contact</a>
+        </span>
+      </div>
+    </footer>
   </body>
 </html>

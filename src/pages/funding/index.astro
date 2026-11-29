@@ -1,0 +1,43 @@
+---
+// Funding: awarded grants only. Active ones first.
+import Base from "../../layouts/Base.astro";
+import TopicLinks from "../../components/TopicLinks.astro";
+import { loadAll, years } from "../../lib/db";
+
+const { grants, topics } = await loadAll();
+const active = grants.filter((g) => g.data.status === "active");
+const ended = grants.filter((g) => g.data.status === "ended");
+---
+<Base title="Funding" current="funding">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Funding</h1>
+      <p class="lead">These are the projects the lab is currently funded to do. If one of them is close to what you want to work on, see <a href="/join/">ways to work with us</a>.</p>
+    </header>
+    <section class="sec">
+      <div class="sec-head"><h2>Current projects</h2></div>
+      <ul class="rows">
+        {active.map((g) => (
+          <li>
+            <a class="record__title" href={`/funding/${g.id}/`}>{g.data.title}</a>
+            <div class="record__meta">{g.data.funder}, {years(g)} · {g.data.role}</div>
+            <TopicLinks ids={g.data.topics} topics={topics} />
+          </li>
+        ))}
+      </ul>
+    </section>
+    {ended.length > 0 && (
+      <section class="sec">
+        <div class="sec-head"><h2>Earlier funding</h2></div>
+        <ul class="rows">
+          {ended.map((g) => (
+            <li>
+              <a class="record__title" href={`/funding/${g.id}/`}>{g.data.title}</a>
+              <div class="record__meta">{g.data.funder}, {years(g)}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>

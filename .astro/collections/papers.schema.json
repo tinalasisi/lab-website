@@ -1,0 +1,68 @@
+{
+  "$ref": "#/definitions/papers",
+  "definitions": {
+    "papers": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "year": {
+          "type": "number"
+        },
+        "order": {
+          "type": "number",
+          "default": 999
+        },
+        "venue": {
+          "type": "string"
+        },
+        "details": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "article",
+            "commentary",
+            "chapter",
+            "statement"
+          ],
+          "default": "article"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "featured": {
+          "type": "boolean",
+          "default": false
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "authors",
+        "year",
+        "venue",
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

@@ -1,0 +1,17 @@
+---
+// A person in a photo grid. People without a photo yet get the lab mark.
+import type { Person } from "../lib/db";
+interface Props { person: Person; link?: boolean; }
+const { person, link = true } = Astro.props;
+const p = person.data;
+const Tag = link ? "a" : "div";
+---
+<Tag class="person" href={link ? `/people/${person.id}/` : undefined}>
+  <div class="person__photo">
+    {p.photo
+      ? <img class="photo" src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width="512" height="512" />
+      : <img class="ph" src="/assets/mark-teal.png" alt="" />}
+  </div>
+  <div class="person__name">{p.name}</div>
+  <div class="person__role">{p.role}</div>
+</Tag>

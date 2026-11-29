@@ -1,0 +1,34 @@
+---
+// Research: the four themes, each with its topics.
+import Base from "../../layouts/Base.astro";
+import { themes } from "../../data/site";
+import { loadAll } from "../../lib/db";
+
+const { topics } = await loadAll();
+---
+<Base title="Research" current="research">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Research</h1>
+      <p class="lead">Our work falls under four themes. Each topic below has its own page, with the people, papers and funding connected to it.</p>
+    </header>
+    <section class="sec">
+      {themes.map((t) => (
+        <div class="theme-block" id={t.key}>
+          <figure class="theme-block__fig">
+            <div class="theme__img"><img src={t.image} alt={t.alt} loading="lazy" style={t.position ? `object-position: ${t.position}` : undefined} /></div>
+          </figure>
+          <div class="theme-block__body">
+            <h2 class="h">{t.name}</h2>
+            <p>{t.line}</p>
+            <ul class="topic-list">
+              {topics.filter((x) => x.data.theme === t.key).map((x) => (
+                <li><a href={`/research/${x.id}/`}>{x.data.name}</a><span>{x.data.summary}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </section>
+  </div>
+</Base>
