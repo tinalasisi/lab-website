@@ -1,0 +1,24 @@
+---
+// A person in a directory: small photo (or the lab mark when there is none yet), name, role,
+// and, when `full` is set, a line about their work and the topics they are tagged with.
+import type { Person, Topic } from "../lib/db";
+interface Props { person: Person; full?: boolean; topicIds?: string[]; topics?: Topic[]; }
+const { person, full = false, topicIds = [], topics = [] } = Astro.props;
+const p = person.data;
+const tagged = topicIds.map((id) => topics.find((t) => t.id === id)).filter(Boolean) as Topic[];
+---
+<div class:list={["who", { "who--full": full }]} id={full ? person.id : undefined}>
+  <div class="who__photo">
+    {p.photo
+      ? <img class="photo" src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width="512" height="512" />
+      : <img class="ph" src="/assets/mark-teal.png" alt="" />}
+  </div>
+  <div class="who__text">
+    <div class="who__name">{full && p.url ? <a href={p.url} rel="noopener">{p.name}</a> : p.name}</div>
+    <div class="who__role">{p.role}</div>
+    {full && p.bio && <p class="who__bio">{p.bio}</p>}
+    {full && tagged.length > 0 && (
+      <div class="who__topics">{tagged.map((t) => <a href={`/research/#${t.id}`}>{t.data.name}</a>)}</div>
+    )}
+  </div>
+</div>

@@ -1,10 +1,10 @@
 ---
-// A plain, comma-free list of topic links. Unknown ids are skipped.
+// A plain list of topic links, each pointing at that topic on the Research page. Unknown ids are skipped.
 import type { Topic } from "../lib/db";
 interface Props { ids: string[]; topics: Topic[]; }
 const { ids, topics } = Astro.props;
 const found = ids.map((id) => topics.find((t) => t.id === id)).filter(Boolean) as Topic[];
 ---
 {found.length > 0 && (
-  <span class="tags">{found.map((t) => <a href={`/research/${t.id}/`}>{t.data.name}</a>)}</span>
+  <span class="tags">{found.map((t) => <a href={`/research/#${t.id}`}>{t.data.name}</a>)}</span>
 )}

@@ -1,41 +1,80 @@
 ---
-// Research: the four themes, each with its topics.
+// Research: the whole range of the lab's work on one page.
+// Four themes; under each, its topics; under each topic, what is connected to it:
+// the current project (with who supports it), the papers, and the people.
 import Base from "../../layouts/Base.astro";
 import { themes } from "../../data/site";
-import { loadAll, isActive } from "../../lib/db";
+import { loadAll, underTopic, support } from "../../lib/db";
 
-const { topics, projects } = await loadAll();
-// On this page a project is listed once, under its first topic. Topic pages list every project tagged with them.
-const current = (topicId: string) => projects.filter((p) => isActive(p) && p.data.topics[0] === topicId);
+const all = await loadAll();
+const { topics, people } = all;
+const nameOf = (id: string) => people.find((p) => p.id === id)?.data.name;
+// Who a project is done with, apart from the PI.
+const partners = (ids: string[]) =>
+  ids.filter((id) => people.find((p) => p.id === id)?.data.group !== "pi").map(nameOf).filter(Boolean) as string[];
 ---
 <Base title="Research" current="research">
   <div class="wrap">
     <header class="page-head">
       <h1>Research</h1>
-      <p class="lead">Our work falls under four themes. Each topic has its own page, with the people, papers and current projects connected to it.</p>
+      <p class="lead">Our work falls under four themes. Under each one are the topics we work on, with the current projects, papers and people connected to them.</p>
+      <p class="jump">{themes.map((t) => <a href={`#${t.key}`}>{t.name}</a>)}</p>
     </header>
-    <section class="sec">
-      {themes.map((t) => (
-        <div class="theme-block" id={t.key}>
-          <figure class="theme-block__fig">
-            <div class="theme__img"><img src={t.image} alt={t.alt} loading="lazy" style={t.position ? `object-position: ${t.position}` : undefined} /></div>
-          </figure>
-          <div class="theme-block__body">
+
+    {themes.map((t) => (
+      <section class="theme-sec" id={t.key}>
+        <header class="theme-sec__head">
+          <div class="theme-sec__title">
             <h2 class="h">{t.name}</h2>
             <p>{t.line}</p>
-            <ul class="topic-list">
-              {topics.filter((x) => x.data.theme === t.key).map((x) => (
-                <li>
-                  <a href={`/research/${x.id}/`}>{x.data.name}</a><span>{x.data.summary}</span>
-                  {current(x.id).length > 0 && (
-                    <span class="topic-projects"><span class="ui">Current projects</span>{current(x.id).map((p) => <a href={`/projects/${p.id}/`}>{p.data.title}</a>)}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
           </div>
-        </div>
-      ))}
-    </section>
+          <div class="theme__img"><img src={t.image} alt={t.alt} loading="lazy" style={t.position ? `object-position: ${t.position}` : undefined} /></div>
+        </header>
+
+        {topics.filter((x) => x.data.theme === t.key).map((x) => {
+          const u = underTopic(x.id, all);
+          return (
+            <article class="entry" id={x.id}>
+              <h3 class="entry__name">{x.data.name}</h3>
+              <div class="entry__body">
+                <p class="entry__sum">{x.data.summary}</p>
+                {u.projects.map((p) => (
+                  <div class="entry__project" id={`project-${p.id}`}>
+                    <div class="ui">Current project</div>
+                    <div class="entry__project-title">{p.data.title}</div>
+                    <p>{p.data.summary}</p>
+                    <p class="entry__fine">
+                      {partners(p.data.people).length > 0 && <span>With {partners(p.data.people).join(", ")}. </span>}
+                      {support(p).length > 0 && <span>Supported by {support(p).join("; ")}. </span>}
+                      {p.data.url && <a href={p.data.url} rel="noopener">{p.data.url_label ?? "More"}</a>}
+                    </p>
+                  </div>
+                ))}
+                {(u.papers.length > 0 || u.current.length > 0 || u.alumni.length > 0) && (
+                  <dl class="entry__meta">
+                    {u.papers.length > 0 && (
+                      <>
+                        <dt>Papers</dt>
+                        <dd>{u.papers.map((p) => (
+                          <div><a href={p.data.url} rel="noopener">{p.data.title}</a> <span class="mute"><em>{p.data.venue}</em>, {p.data.year}</span></div>
+                        ))}</dd>
+                      </>
+                    )}
+                    {(u.current.length > 0 || u.alumni.length > 0) && (
+                      <>
+                        <dt>People</dt>
+                        <dd>
+                          {u.current.map((p, i) => <>{i > 0 && ", "}<a href={`/people/#${p.id}`}>{p.data.name}</a></>)}{u.alumni.length > 0 && <span class="mute">{u.current.length > 0 && " · "}Alumni: {u.alumni.map((p) => p.data.name).join(", ")}</span>}
+                        </dd>
+                      </>
+                    )}
+                  </dl>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </section>
+    ))}
   </div>
 </Base>

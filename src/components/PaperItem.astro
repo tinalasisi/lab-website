@@ -1,18 +1,15 @@
 ---
-// One paper in a list. Lab members in the author list link to their pages.
-import type { Paper, Person, Topic } from "../lib/db";
+// One paper in a list. Lab members in the author list are set in a stronger color.
+import type { Paper, Topic } from "../lib/db";
 import TopicLinks from "./TopicLinks.astro";
-interface Props { paper: Paper; authors: Map<string, Person>; topics?: Topic[]; }
-const { paper, authors, topics } = Astro.props;
+interface Props { paper: Paper; lab: Set<string>; topics?: Topic[]; }
+const { paper, lab, topics } = Astro.props;
 const p = paper.data;
 const kind = { article: "", commentary: "Commentary", chapter: "Book chapter", statement: "Statement" }[p.kind];
 ---
 <li>
   <div class="paper__authors">
-    {p.authors.map((a, i) => {
-      const person = authors.get(a);
-      return <>{i > 0 && ", "}{person ? <a href={`/people/${person.id}/`}>{a}</a> : a}</>;
-    })}
+    {p.authors.map((a, i) => <>{i > 0 && ", "}{lab.has(a) ? <span class="lab">{a}</span> : a}</>)}
   </div>
   <a class="paper__title" href={p.url} rel="noopener">{p.title}</a>
   <div class="paper__venue"><em>{p.venue}</em>, {p.year}{p.details && `, ${p.details}`}{kind && ` · ${kind}`}</div>

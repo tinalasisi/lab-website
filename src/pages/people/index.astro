@@ -1,12 +1,11 @@
 ---
-// People: current members first; then collaborators; then alumni as a plain list.
+// People: current members in order of seniority; then collaborators; then alumni as a plain list.
 import Base from "../../layouts/Base.astro";
-import PersonCard from "../../components/PersonCard.astro";
+import PersonRow from "../../components/PersonRow.astro";
 import { groupLabels } from "../../data/site";
-import { loadAll, isMember, isCurrent, personHref } from "../../lib/db";
+import { loadAll, isMember, isCurrent, topicsOf } from "../../lib/db";
 
-const { people, papers } = await loadAll();
-// Current members in one grid, in order of seniority; each card carries its own role.
+const { people, papers, topics } = await loadAll();
 const members = people.filter((p) => isCurrent(p) && isMember(p));
 const collaborators = people.filter((p) => isCurrent(p) && !isMember(p));
 const alumni = people.filter((p) => !isCurrent(p));
@@ -16,21 +15,26 @@ const alumni = people.filter((p) => !isCurrent(p));
     <header class="page-head"><h1>People</h1></header>
 
     <section class="sec">
-      <div class="people">{members.map((p) => <PersonCard person={p} href={personHref(p, papers)} />)}</div>
-      {collaborators.length > 0 && (
-        <>
-          <h2 class="ui group-label">{groupLabels.collaborator}</h2>
-          <div class="people">{collaborators.map((p) => <PersonCard person={p} href={personHref(p, papers)} />)}</div>
-        </>
-      )}
+      <div class="dir">
+        {members.map((p) => <PersonRow person={p} full topicIds={topicsOf(p, papers)} topics={topics} />)}
+      </div>
     </section>
+
+    {collaborators.length > 0 && (
+      <section class="sec" id="collaborators">
+        <div class="sec-head"><h2>{groupLabels.collaborator}</h2></div>
+        <div class="dir">
+          {collaborators.map((p) => <PersonRow person={p} full topicIds={topicsOf(p, papers)} topics={topics} />)}
+        </div>
+      </section>
+    )}
 
     <section class="sec" id="alumni">
       <div class="sec-head"><h2>Alumni</h2></div>
       <ul class="rows">
         {alumni.map((p) => (
           <li class="row-split">
-            <span>{personHref(p, papers) ? <a href={personHref(p, papers)}>{p.data.name}</a> : p.data.name}</span>
+            <span>{p.data.name}</span>
             <span class="aside">{p.data.role}{p.data.detail && `, ${p.data.detail}`}</span>
           </li>
         ))}

@@ -1,15 +1,15 @@
 ---
-// Home: an overview. Everything here is surfaced from the databases by rule.
+// Home: an overview of the lab. Everything here is read from src/content by rule.
 import Base from "../layouts/Base.astro";
-import PersonCard from "../components/PersonCard.astro";
+import PersonRow from "../components/PersonRow.astro";
 import PaperItem from "../components/PaperItem.astro";
-import { site, themes } from "../data/site";
 import ProjectItem from "../components/ProjectItem.astro";
-import { loadAll, isMember, isCurrent, homePapers, authorIndex, isActive } from "../lib/db";
+import { site, themes } from "../data/site";
+import { loadAll, isMember, isCurrent, homePapers, labAuthors, isActive } from "../lib/db";
 
 const { people, papers, projects, news } = await loadAll();
 const current = people.filter((p) => isMember(p) && isCurrent(p));
-const authors = authorIndex(people, papers);
+const lab = labAuthors(people);
 const featured = homePapers(papers);
 const active = projects.filter(isActive);
 const latest = news.slice(0, 4);
@@ -26,7 +26,7 @@ const latest = news.slice(0, 4);
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><h2>Research</h2><a class="more" href="/research/">More about our research</a></div>
+      <div class="sec-head"><h2>Research</h2><a class="more" href="/research/">Everything we work on</a></div>
       <div class="themes">
         {themes.map((t) => (
           <a class="theme" href={`/research/#${t.key}`}>
@@ -40,29 +40,31 @@ const latest = news.slice(0, 4);
   </section>
 
   <section class="sec sec--ruled">
-    <div class="wrap"><div class="sec__body">
-      <div class="sec-head"><h2>People</h2><a class="more" href="/people/">All lab members</a></div>
-      <div class="people">{current.map((p) => <PersonCard person={p} href={`/people/${p.id}/`} />)}</div>
+    <div class="wrap"><div class="sec__body cols">
+      <div>
+        <div class="sec-head"><h2>Current projects</h2><a class="more" href="/research/">All research</a></div>
+        <ul class="rows">{active.map((p) => <ProjectItem project={p} summary />)}</ul>
+      </div>
+      <div>
+        <div class="sec-head"><h2>Recent papers</h2><a class="more" href="/publications/">All publications</a></div>
+        <ul class="rows">{featured.map((p) => <PaperItem paper={p} lab={lab} />)}</ul>
+      </div>
     </div></div>
   </section>
 
+  {latest.length > 0 && (
+    <section class="sec sec--ruled">
+      <div class="wrap"><div class="sec__body">
+        <div class="sec-head"><h2>News</h2></div>
+        <ul class="rows">{latest.map((n) => <li class="row-split"><span>{n.data.text}</span><span class="aside">{n.data.date}</span></li>)}</ul>
+      </div></div>
+    </section>
+  )}
+
   <section class="sec sec--ruled">
-    <div class="wrap"><div class="sec__body cols">
-      <div>
-        <div class="sec-head"><h2>Recent papers</h2><a class="more" href="/publications/">All publications</a></div>
-        <ul class="rows">{featured.map((p) => <PaperItem paper={p} authors={authors} />)}</ul>
-      </div>
-      {latest.length > 0 ? (
-        <div>
-          <div class="sec-head"><h2>News</h2></div>
-          <ul class="rows">{latest.map((n) => <li class="row-split"><span>{n.data.text}</span><span class="aside">{n.data.date}</span></li>)}</ul>
-        </div>
-      ) : (
-        <div>
-          <div class="sec-head"><h2>Current projects</h2><a class="more" href="/research/">All research</a></div>
-          <ul class="rows">{active.map((p) => <ProjectItem project={p} />)}</ul>
-        </div>
-      )}
+    <div class="wrap"><div class="sec__body">
+      <div class="sec-head"><h2>People</h2><a class="more" href="/people/">Lab members, collaborators and alumni</a></div>
+      <div class="roster">{current.map((p) => <PersonRow person={p} />)}</div>
     </div></div>
   </section>
 
