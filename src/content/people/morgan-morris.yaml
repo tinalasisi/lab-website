@@ -4,4 +4,4 @@ group: "undergrad"
 status: "current"
 order: 10
 photo: "/assets/team/morgan.jpg"
-topics: []
+topics: ["pigmentation-genetics"]
