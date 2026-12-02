@@ -53,15 +53,24 @@ export const themes: { key: ThemeKey; name: string; line: string; image?: string
 export const whoFits =
   "Our work is in evolution and genetics. You can work with us if you come from anthropology, from bioinformatics and the computational side, or from informatics.";
 
-// Ways to work with the lab. Tina's own words, lightly tidied; she edits these.
+// Ways to work with the lab. The PhD, medical student and committee notes are Tina's own words, lightly
+// tidied. The undergraduate and postdoc notes are drafts for her to edit (Dec 2026).
 export const paths: { who: string; text: string }[] = [
   {
     who: "Prospective PhD students",
-    text: "I am not currently taking students directly into my lab. I can co-advise: if you would like to work with me, apply to the PhD program in Ecology and Evolutionary Biology at the University of Michigan.",
+    text: "I am not currently taking new students through the Department of Anthropology. I am available to co-advise students through Ecology and Evolutionary Biology: if you would like to work with me, apply to the PhD program in Ecology and Evolutionary Biology at the University of Michigan.",
+  },
+  {
+    who: "Postdoctoral researchers",
+    text: "If you would like to do a postdoc with the lab, including on a fellowship with the lab as your host, email me your CV and a short note on what you want to work on.",
   },
   {
     who: "Medical students",
     text: "If you are a medical student who wants to do research with me, that is possible. Email me and tell me what you would like to work on.",
+  },
+  {
+    who: "Undergraduates",
+    text: "Undergraduates at the University of Michigan join the lab through the Undergraduate Research Opportunity Program, or when a project has room for a student. Fill out the research interest form below and tell us what you would like to work on.",
   },
   {
     who: "Students who need a committee member or a project",
@@ -74,7 +83,7 @@ export const paths: { who: string; text: string }[] = [
 export const interestForm = {
   url: "https://forms.gle/tN8Zq8QCrLAtJipCA",
   label: "Research interest form",
-  text: "If you would like to be considered for future openings or projects, fill out the lab's research interest form with your background and interests. We review submissions regularly and reach out when an opportunity matches.",
+  text: "If you would like to be considered for future openings or projects, fill out the lab's research interest form with your background and, in your own words, what you would like to work on. We review submissions regularly and reach out when an opportunity matches.",
 };
 
 export const groupLabels: Record<string, string> = {
