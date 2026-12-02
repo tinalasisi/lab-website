@@ -14,7 +14,7 @@ const tagged = topicIds.map((id) => topics.find((t) => t.id === id)).filter(Bool
       : <img class="ph" src="/assets/mark-teal.png" alt="" />}
   </div>
   <div class="who__text">
-    <div class="who__name">{full && p.url ? <a href={p.url} rel="noopener">{p.name}</a> : p.name}</div>
+    <div class="who__name">{full && p.url ? <a href={p.url} rel="noopener">{p.name}</a> : p.name}{p.degrees && <span class="who__deg">, {p.degrees}</span>}</div>
     <div class="who__role">{p.role}</div>
     {full && p.bio && <p class="who__bio">{p.bio}</p>}
     {full && tagged.length > 0 && (

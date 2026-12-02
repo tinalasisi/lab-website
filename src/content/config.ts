@@ -6,6 +6,8 @@ const people = defineCollection({
   type: "data",
   schema: z.object({
     name: z.string(),
+    // Earned degrees shown after the name, e.g. "PhD" or "MD, PhD". Leave out for a degree in progress.
+    degrees: z.string().optional(),
     role: z.string(),
     group: z.enum(["pi", "postdoc", "staff", "grad", "undergrad", "collaborator"]),
     // "current" puts a lab member on the home page; "alumni" moves them to the alumni list.

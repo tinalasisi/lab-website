@@ -34,7 +34,7 @@ const alumni = people.filter((p) => !isCurrent(p));
       <ul class="rows">
         {alumni.map((p) => (
           <li class="row-split">
-            <span>{p.data.name}</span>
+            <span>{p.data.name}{p.data.degrees && `, ${p.data.degrees}`}</span>
             <span class="aside">{p.data.role}{p.data.detail && `, ${p.data.detail}`}</span>
           </li>
         ))}

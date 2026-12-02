@@ -7,6 +7,9 @@
         "name": {
           "type": "string"
         },
+        "degrees": {
+          "type": "string"
+        },
         "role": {
           "type": "string"
         },
