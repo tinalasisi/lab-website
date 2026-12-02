@@ -195,6 +195,11 @@ declare module 'astro:content' {
   collection: "papers";
   data: InferEntrySchema<"papers">
 };
+"2024-multi-scale-human-genetic-variation": {
+	id: "2024-multi-scale-human-genetic-variation";
+  collection: "papers";
+  data: InferEntrySchema<"papers">
+};
 "2026-forensic-dna-database-datasets": {
 	id: "2026-forensic-dna-database-datasets";
   collection: "papers";
@@ -202,6 +207,11 @@ declare module 'astro:content' {
 };
 "2026-optical-limits-skin-reflectance": {
 	id: "2026-optical-limits-skin-reflectance";
+  collection: "papers";
+  data: InferEntrySchema<"papers">
+};
+"2026-pigmentation-and-hair-morphology-review": {
+	id: "2026-pigmentation-and-hair-morphology-review";
   collection: "papers";
   data: InferEntrySchema<"papers">
 };

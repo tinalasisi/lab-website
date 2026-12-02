@@ -34,6 +34,9 @@ export const isMember = (p: Person) => p.data.group !== "collaborator";
 export const isCurrent = (p: Person) => p.data.status === "current";
 export const isActive = (p: Project) => p.data.status === "active";
 
+// A preprint is posted but not yet published in a journal.
+export const isPreprint = (p: Paper) => p.data.kind === "preprint";
+
 export const papersBy = (person: Person, papers: Paper[]) =>
   person.data.cite_as ? papers.filter((p) => p.data.authors.includes(person.data.cite_as!)) : [];
 
@@ -67,7 +70,7 @@ export function underTopic(topicId: string, all: { people: Person[]; papers: Pap
 // What the home page surfaces: featured papers, or the three most recent if none are marked.
 export function homePapers(papers: Paper[]) {
   const featured = papers.filter((p) => p.data.featured);
-  return (featured.length ? featured : papers).slice(0, 3);
+  return (featured.length ? featured : papers.filter((p) => !isPreprint(p))).slice(0, 3);
 }
 
 // One line per grant: "Leakey Foundation, 2026–2028". Empty for a project without a grant.

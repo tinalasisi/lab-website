@@ -35,7 +35,9 @@ const papers = defineCollection({
     venue: z.string(),
     details: z.string().optional(),
     url: z.string(),
-    kind: z.enum(["article", "commentary", "chapter", "statement"]).default("article"),
+    // "preprint" is a manuscript posted on a preprint server and not yet published in a journal. Preprints get
+    // their own list on the Publications page; when the paper comes out, change the record to the journal version.
+    kind: z.enum(["article", "commentary", "chapter", "statement", "preprint"]).default("article"),
     topics: z.array(z.string()).default([]),
     // Featured papers are the ones surfaced on the home page.
     featured: z.boolean().default(false),
