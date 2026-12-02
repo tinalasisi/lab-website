@@ -51,39 +51,46 @@ export const themes: { key: ThemeKey; name: string; line: string; image?: string
 
 // Who the lab is for. Tina's own words (Dec 2026), lightly tidied; she edits these.
 export const whoFits =
-  "Our work is in evolution and genetics. You can work with us if you come from anthropology, from bioinformatics and the computational side, or from informatics.";
+  "Our work is in evolution and genetics. You can work with us if you come from anthropology, from bioinformatics and the computational side, or from science and technology studies (STS) and other work on science and society.";
 
-// Ways to work with the lab. The PhD, medical student and committee notes are Tina's own words, lightly
-// tidied. The undergraduate and postdoc notes are drafts for her to edit (Dec 2026).
+// Ways to work with the lab, written in the third person at Tina's request (Dec 2026). Everyone is sent to
+// the research interest form; only postdocs and collaborators are also invited to email.
 export const paths: { who: string; text: string }[] = [
   {
     who: "Prospective PhD students",
-    text: "I am not currently taking new students through the Department of Anthropology. I am available to co-advise students through Ecology and Evolutionary Biology: if you would like to work with me, apply to the PhD program in Ecology and Evolutionary Biology at the University of Michigan.",
+    text: "Dr. Lasisi is not currently taking new students through the Department of Anthropology. She is available to co-advise students through Ecology and Evolutionary Biology: if you would like to work with her, apply to the PhD program in Ecology and Evolutionary Biology at the University of Michigan, and fill out the form.",
   },
   {
     who: "Postdoctoral researchers",
-    text: "If you would like to do a postdoc with the lab, including on a fellowship with the lab as your host, email me your CV and a short note on what you want to work on.",
+    text: "If you would like to do a postdoc with the lab, including on a fellowship with the lab as your host, fill out the form. You are also welcome to email Dr. Lasisi.",
   },
   {
     who: "Medical students",
-    text: "If you are a medical student who wants to do research with me, that is possible. Email me and tell me what you would like to work on.",
+    text: "Medical students can do research with Dr. Lasisi. Fill out the form and say what you would like to work on.",
   },
   {
     who: "Undergraduates",
-    text: "Undergraduates at the University of Michigan join the lab through the Undergraduate Research Opportunity Program, or when a project has room for a student. Fill out the research interest form below and tell us what you would like to work on.",
+    text: "Undergraduates at the University of Michigan join the lab through the Undergraduate Research Opportunity Program, or when a project has room for a student. Please fill out the form rather than emailing.",
+  },
+  {
+    who: "High school students",
+    text: "The lab does not have a program for high school students right now. Please fill out the form rather than emailing, and we will let you know if that changes.",
   },
   {
     who: "Students who need a committee member or a project",
-    text: "I am available to serve on committees, and to talk with students who are looking for a project. Email me.",
+    text: "Dr. Lasisi is available to serve on committees, and to talk with students who are looking for a project. Fill out the form and say what you need.",
+  },
+  {
+    who: "Collaborators",
+    text: "If you are interested in collaborating on something related to hair, please reach out to Dr. Lasisi by email.",
   },
 ];
 
-// The lab's standing research interest form: the same one the lab's reply to inquiries points to.
-// The wording follows that reply.
+// The lab's standing research interest form: the one first step for anyone who wants to join.
 export const interestForm = {
   url: "https://forms.gle/tN8Zq8QCrLAtJipCA",
   label: "Research interest form",
-  text: "If you would like to be considered for future openings or projects, fill out the lab's research interest form with your background and, in your own words, what you would like to work on. We review submissions regularly and reach out when an opportunity matches.",
+  text: "If you would like to work with the lab, the first step is the research interest form. Tell us your background and, in your own words, what you would like to work on. Please use the form rather than email. We review submissions regularly and reach out when an opportunity matches.",
 };
 
 export const groupLabels: Record<string, string> = {

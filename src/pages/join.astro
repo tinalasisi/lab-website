@@ -1,5 +1,5 @@
 ---
-// Work with us: the ways in, by who is asking, next to the projects someone could join.
+// Work with us: the interest form first, then a note for each kind of person, then the current projects.
 import Base from "../layouts/Base.astro";
 import { site, paths, interestForm, whoFits } from "../data/site";
 import ProjectItem from "../components/ProjectItem.astro";
@@ -14,16 +14,7 @@ const [user, domain] = site.email.split("@");
     <header class="page-head">
       <h1>Work with us</h1>
       <p class="lead">{whoFits}</p>
-      <p class="lead">Below is a note from Tina Lasisi on the ways to work with the lab right now.</p>
     </header>
-    <section class="sec">
-      {paths.map((p) => (
-        <div class="path">
-          <h3 class="h">{p.who}</h3>
-          <p>{p.text}</p>
-        </div>
-      ))}
-    </section>
     <section class="sec" id="interest-form">
       <div class="form-note">
         <div>
@@ -34,12 +25,21 @@ const [user, domain] = site.email.split("@");
       </div>
     </section>
     <section class="sec">
+      <div class="sec-head"><h2>Who can work with the lab right now</h2></div>
+      {paths.map((p) => (
+        <div class="path">
+          <h3 class="h">{p.who}</h3>
+          <p>{p.text}</p>
+        </div>
+      ))}
+    </section>
+    <section class="sec">
       <div class="sec-head"><h2>What we are working on now</h2><a class="more" href="/research/">All research</a></div>
       <ul class="rows">{active.map((p) => <ProjectItem project={p} summary />)}</ul>
     </section>
-    <section class="sec">
+    <section class="sec" id="contact">
       <div class="sec-head"><h2>Contact</h2></div>
-      <p class="prose">Email Tina Lasisi at {user}&nbsp;[at]&nbsp;{domain.replace(".", " [dot] ")}. The lab is in the Department of Anthropology at the University of Michigan in Ann Arbor.</p>
+      <p class="prose">For collaborations, email Dr. Lasisi at {user}&nbsp;[at]&nbsp;{domain.replace(".", " [dot] ")}. If you would like to join the lab, please use the form above. The lab is in the Department of Anthropology at the University of Michigan in Ann Arbor.</p>
     </section>
   </div>
 </Base>
