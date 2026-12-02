@@ -1,7 +1,7 @@
 ---
 // Work with us: the ways in, by who is asking, next to the projects someone could join.
 import Base from "../layouts/Base.astro";
-import { site, paths } from "../data/site";
+import { site, paths, interestForm } from "../data/site";
 import ProjectItem from "../components/ProjectItem.astro";
 import { loadAll, isActive } from "../lib/db";
 
@@ -22,6 +22,15 @@ const [user, domain] = site.email.split("@");
           <p>{p.text}</p>
         </div>
       ))}
+    </section>
+    <section class="sec" id="interest-form">
+      <div class="form-note">
+        <div>
+          <h2 class="h">{interestForm.label}</h2>
+          <p>{interestForm.text}</p>
+        </div>
+        <a class="btn" href={interestForm.url} rel="noopener">Open the form</a>
+      </div>
     </section>
     <section class="sec">
       <div class="sec-head"><h2>What we are working on now</h2><a class="more" href="/research/">All research</a></div>

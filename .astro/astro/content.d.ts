@@ -252,6 +252,11 @@ declare module 'astro:content' {
   collection: "people";
   data: InferEntrySchema<"people">
 };
+"jian-kang": {
+	id: "jian-kang";
+  collection: "people";
+  data: InferEntrySchema<"people">
+};
 "jocelyne-ramirez-badillo": {
 	id: "jocelyne-ramirez-badillo";
   collection: "people";

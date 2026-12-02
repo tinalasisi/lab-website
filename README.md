@@ -40,7 +40,7 @@ Words that are not records (the intro, the four themes, the "Work with us" text)
 | Home | The four themes; active projects; featured papers (or the three most recent); current lab members; the latest news once there is some |
 | Research | Each theme, then its topics. Under a topic: its one-line summary, any active project (listed once, under its first topic) with who supports it, the papers tagged with it, and the people tagged with it |
 | People | Current members in order of seniority, then collaborators, then alumni as a list. Someone without a photo yet gets the lab mark |
-| Publications | Every paper, by year. Lab members' names are in darker type |
+| Publications | Every paper, by year. Names of lab members and collaborators are in bold |
 | Work with us | The ways in, plus the active projects |
 
 Links between pages go to a place on a page, for example `/research/#forensic-dna` or

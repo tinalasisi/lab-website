@@ -3,6 +3,7 @@ role: "Promislow Lab and Dog Aging Project, Tufts University"
 group: "collaborator"
 status: "current"
 order: 13
+photo: "/assets/team/daniel.jpg"
 url: "https://promislowlab.org"
 topics:
   - "comparative"

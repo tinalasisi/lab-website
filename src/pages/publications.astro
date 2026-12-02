@@ -13,7 +13,7 @@ const yearsList = [...new Set(papers.map((p) => p.data.year))];
   <div class="wrap">
     <header class="page-head">
       <h1>Publications</h1>
-      <p class="lead">Names of current and former lab members are in darker type. The full record is on <a href={site.links.scholar} rel="noopener">Google Scholar</a> and <a href={site.links.orcid} rel="noopener">ORCID</a>.</p>
+      <p class="lead">Names of lab members and collaborators are in bold. The full record is on <a href={site.links.scholar} rel="noopener">Google Scholar</a> and <a href={site.links.orcid} rel="noopener">ORCID</a>.</p>
     </header>
     <section class="sec">
       {yearsList.map((y) => (

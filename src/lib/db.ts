@@ -43,9 +43,10 @@ export function topicsOf(person: Person, papers: Paper[]): string[] {
   return [...new Set([...own, ...fromPapers])];
 }
 
-// Author names ("Pryor, Y.") that belong to current or former lab members, so lists can mark them.
+// Author names ("Pryor, Y.") that belong to lab members (current or former) and collaborators,
+// so author lists can set them in bold.
 export const labAuthors = (people: Person[]) =>
-  new Set(people.filter((p) => isMember(p) && p.data.cite_as).map((p) => p.data.cite_as!));
+  new Set(people.filter((p) => p.data.cite_as).map((p) => p.data.cite_as!));
 
 // Everything the Research page shows under one topic.
 export function underTopic(topicId: string, all: { people: Person[]; papers: Paper[]; projects: Project[] }) {

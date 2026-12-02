@@ -65,6 +65,14 @@ export const paths: { who: string; text: string }[] = [
   },
 ];
 
+// The lab's standing research interest form: the same one the lab's reply to inquiries points to.
+// The wording follows that reply.
+export const interestForm = {
+  url: "https://forms.gle/tN8Zq8QCrLAtJipCA",
+  label: "Research interest form",
+  text: "If you would like to be considered for future openings or projects, fill out the lab's research interest form with your background and interests. We review submissions regularly and reach out when an opportunity matches.",
+};
+
 export const groupLabels: Record<string, string> = {
   pi: "Principal investigator",
   postdoc: "Postdoctoral researcher",
