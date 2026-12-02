@@ -26,6 +26,7 @@ One small YAML file per record. The fields are defined and checked in `src/conte
 |---|---|---|
 | `people/` | A lab member, collaborator or alum | `status: current` puts a lab member on the home page; `status: alumni` moves them to the alumni list. `bio` is one or two sentences on their work, shown on the People page. `cite_as` ("Pryor, Y.") ties their papers to them. |
 | `papers/` | A publication | `featured: true` surfaces it on the home page. |
+| `posters/` | A conference poster | `event` is the meeting, `place` its location. Listed on Publications and under its topics on Research. |
 | `topics/` | A research topic, which is also a tag | Each belongs to one of four themes. A topic is one entry on the Research page. |
 | `projects/` | A specific effort with a team, in plain words | Grants are details on the project (`grants:` list, each with `funder`, official `title`, years); one project can have several. Awarded grants only; no amount field exists, on purpose; nothing pending or in preparation. A project without a grant is fine. |
 | `news/` | A dated one-line item | Empty for now. Home shows news once there is any. |
@@ -40,7 +41,7 @@ Words that are not records (the intro, the four themes, the "Work with us" text)
 | Home | The four themes; active projects; featured papers (or the three most recent); current lab members; the latest news once there is some |
 | Research | Each theme, then its topics. Under a topic: its one-line summary, any active project (listed once, under its first topic) with who supports it, the papers tagged with it, and the people tagged with it |
 | People | Current members in order of seniority, then collaborators, then alumni as a list. Someone without a photo yet gets the lab mark |
-| Publications | Every paper, by year. Names of lab members and collaborators are in bold |
+| Publications | Every paper, then every poster, by year. Names of lab members and collaborators are in bold |
 | Work with us | The ways in, plus the active projects |
 
 Links between pages go to a place on a page, for example `/research/#forensic-dna` or

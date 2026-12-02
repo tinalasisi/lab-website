@@ -17,7 +17,7 @@ const partners = (ids: string[]) =>
   <div class="wrap">
     <header class="page-head">
       <h1>Research</h1>
-      <p class="lead">Our work falls under four themes. Under each one are the topics we work on, with the current projects, papers and people connected to them.</p>
+      <p class="lead">Our work falls under four themes. Under each one are the topics we work on, with the current projects, papers, posters and people connected to them.</p>
       <p class="jump">{themes.map((t) => <a href={`#${t.key}`}>{t.name}</a>)}</p>
     </header>
 
@@ -50,13 +50,21 @@ const partners = (ids: string[]) =>
                     </p>
                   </div>
                 ))}
-                {(u.papers.length > 0 || u.current.length > 0 || u.alumni.length > 0) && (
+                {(u.papers.length > 0 || u.posters.length > 0 || u.current.length > 0 || u.alumni.length > 0) && (
                   <dl class="entry__meta">
                     {u.papers.length > 0 && (
                       <>
                         <dt>Papers</dt>
                         <dd>{u.papers.map((p) => (
                           <div><a href={p.data.url} rel="noopener">{p.data.title}</a> <span class="mute"><em>{p.data.venue}</em>, {p.data.year}</span></div>
+                        ))}</dd>
+                      </>
+                    )}
+                    {u.posters.length > 0 && (
+                      <>
+                        <dt>Posters</dt>
+                        <dd>{u.posters.map((p) => (
+                          <div>{p.data.title} <span class="mute"><em>{p.data.event}</em>, {p.data.year}</span></div>
                         ))}</dd>
                       </>
                     )}

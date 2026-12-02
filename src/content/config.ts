@@ -40,6 +40,20 @@ const papers = defineCollection({
   }),
 });
 
+// Conference posters. Same shape as a paper, with the meeting in place of the journal and no link.
+const posters = defineCollection({
+  type: "data",
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.string()),
+    year: z.number(),
+    order: z.number().default(999),
+    event: z.string(),
+    place: z.string().optional(),
+    topics: z.array(z.string()).default([]),
+  }),
+});
+
 const topics = defineCollection({
   type: "data",
   schema: z.object({
@@ -89,4 +103,4 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { people, papers, topics, projects, news };
+export const collections = { people, papers, posters, topics, projects, news };

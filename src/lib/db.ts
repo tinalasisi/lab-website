@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Person = CollectionEntry<"people">;
 export type Paper = CollectionEntry<"papers">;
+export type Poster = CollectionEntry<"posters">;
 export type Topic = CollectionEntry<"topics">;
 export type Project = CollectionEntry<"projects">;
 
@@ -11,19 +12,21 @@ const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.or
 export async function loadAll() {
   // The news folder starts empty; only ask for it once it has records.
   const hasNews = Object.keys(import.meta.glob("../content/news/*.yaml")).length > 0;
-  const [people, papers, topics, projects, news] = await Promise.all([
+  const [people, papers, posters, topics, projects, news] = await Promise.all([
     getCollection("people"),
     getCollection("papers"),
+    getCollection("posters"),
     getCollection("topics"),
     getCollection("projects"),
     hasNews ? getCollection("news") : Promise.resolve([] as CollectionEntry<"news">[]),
   ]);
   people.sort(byOrder);
   papers.sort((a, b) => b.data.year - a.data.year || byOrder(a, b));
+  posters.sort((a, b) => b.data.year - a.data.year || byOrder(a, b));
   topics.sort(byOrder);
   projects.sort(byOrder);
   news.sort((a, b) => b.data.date.localeCompare(a.data.date));
-  return { people, papers, topics, projects, news };
+  return { people, papers, posters, topics, projects, news };
 }
 
 // Lab members are everyone except outside collaborators.
@@ -49,10 +52,11 @@ export const labAuthors = (people: Person[]) =>
   new Set(people.filter((p) => p.data.cite_as).map((p) => p.data.cite_as!));
 
 // Everything the Research page shows under one topic.
-export function underTopic(topicId: string, all: { people: Person[]; papers: Paper[]; projects: Project[] }) {
+export function underTopic(topicId: string, all: { people: Person[]; papers: Paper[]; posters: Poster[]; projects: Project[] }) {
   const tagged = all.people.filter((p) => isMember(p) && p.data.group !== "pi" && topicsOf(p, all.papers).includes(topicId));
   return {
     papers: all.papers.filter((p) => p.data.topics.includes(topicId)),
+    posters: all.posters.filter((p) => p.data.topics.includes(topicId)),
     // A project is listed once, under its first topic.
     projects: all.projects.filter((p) => isActive(p) && p.data.topics[0] === topicId),
     current: tagged.filter(isCurrent),

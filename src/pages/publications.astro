@@ -1,25 +1,37 @@
 ---
-// Publications: every paper, by year.
+// Publications: every paper, then every poster, by year.
 import Base from "../layouts/Base.astro";
 import PaperItem from "../components/PaperItem.astro";
+import PosterItem from "../components/PosterItem.astro";
 import { site } from "../data/site";
 import { loadAll, labAuthors } from "../lib/db";
 
-const { people, papers, topics } = await loadAll();
+const { people, papers, posters, topics } = await loadAll();
 const lab = labAuthors(people);
-const yearsList = [...new Set(papers.map((p) => p.data.year))];
+const years = (list: { data: { year: number } }[]) => [...new Set(list.map((p) => p.data.year))];
 ---
 <Base title="Publications" current="publications">
   <div class="wrap">
     <header class="page-head">
       <h1>Publications</h1>
       <p class="lead">Names of lab members and collaborators are in bold. The full record is on <a href={site.links.scholar} rel="noopener">Google Scholar</a> and <a href={site.links.orcid} rel="noopener">ORCID</a>.</p>
+      <p class="jump"><a href="#papers">Papers</a><a href="#posters">Posters</a></p>
     </header>
-    <section class="sec">
-      {yearsList.map((y) => (
+    <section class="sec" id="papers">
+      <div class="sec-head"><h2>Papers</h2></div>
+      {years(papers).map((y) => (
         <>
-          <h2 class="year">{y}</h2>
+          <h3 class="year">{y}</h3>
           <ul class="rows">{papers.filter((p) => p.data.year === y).map((p) => <PaperItem paper={p} lab={lab} topics={topics} />)}</ul>
+        </>
+      ))}
+    </section>
+    <section class="sec" id="posters">
+      <div class="sec-head"><h2>Posters</h2></div>
+      {years(posters).map((y) => (
+        <>
+          <h3 class="year">{y}</h3>
+          <ul class="rows">{posters.filter((p) => p.data.year === y).map((p) => <PosterItem poster={p} lab={lab} topics={topics} />)}</ul>
         </>
       ))}
     </section>

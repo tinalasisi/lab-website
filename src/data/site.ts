@@ -28,8 +28,8 @@ export const themes: { key: ThemeKey; name: string; line: string; image?: string
   },
   {
     key: "evolution",
-    name: "Hair and skin evolution",
-    line: "How hair form and skin pigmentation evolved, in people and in other species, and what they do in heat and sunlight.",
+    name: "Evolution and genetics of hair and skin",
+    line: "The genes behind hair form and skin pigmentation, how these traits evolved, and what they do in heat and sunlight.",
     image: "/assets/research/hair-heat.jpg",
     alt: "A thermal manikin wearing a tightly curled wig and a straight wig",
   },
@@ -48,6 +48,10 @@ export const themes: { key: ThemeKey; name: string; line: string; image?: string
     alt: "Maps of United States forensic DNA database policies by state",
   },
 ];
+
+// Who the lab is for. Tina's own words (Dec 2026), lightly tidied; she edits these.
+export const whoFits =
+  "Our work is in evolution and genetics. You can work with us if you come from anthropology, from bioinformatics and the computational side, or from informatics.";
 
 // Ways to work with the lab. Tina's own words, lightly tidied; she edits these.
 export const paths: { who: string; text: string }[] = [

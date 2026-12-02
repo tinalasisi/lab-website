@@ -1,7 +1,7 @@
 ---
 // Work with us: the ways in, by who is asking, next to the projects someone could join.
 import Base from "../layouts/Base.astro";
-import { site, paths, interestForm } from "../data/site";
+import { site, paths, interestForm, whoFits } from "../data/site";
 import ProjectItem from "../components/ProjectItem.astro";
 import { loadAll, isActive } from "../lib/db";
 
@@ -13,7 +13,8 @@ const [user, domain] = site.email.split("@");
   <div class="wrap">
     <header class="page-head">
       <h1>Work with us</h1>
-      <p class="lead">A note from Tina Lasisi on the ways to work with the lab right now.</p>
+      <p class="lead">{whoFits}</p>
+      <p class="lead">Below is a note from Tina Lasisi on the ways to work with the lab right now.</p>
     </header>
     <section class="sec">
       {paths.map((p) => (

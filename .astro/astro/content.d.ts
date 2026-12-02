@@ -343,6 +343,58 @@ declare module 'astro:content' {
   data: InferEntrySchema<"people">
 };
 };
+"posters": {
+"2017-thermoregulatory-properties-of-hair": {
+	id: "2017-thermoregulatory-properties-of-hair";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2018-hair-color-chemistry": {
+	id: "2018-hair-color-chemistry";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2018-skin-reflectance-western-cape": {
+	id: "2018-skin-reflectance-western-cape";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2019-facial-diversity-gwas": {
+	id: "2019-facial-diversity-gwas";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2022-continental-groupings": {
+	id: "2022-continental-groupings";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2025-belizean-bats-asm": {
+	id: "2025-belizean-bats-asm";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2025-belizean-bats-batid": {
+	id: "2025-belizean-bats-batid";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2025-coping-with-water-insecurity": {
+	id: "2025-coping-with-water-insecurity";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2026-bayesian-spatiotemporal-transcriptomics": {
+	id: "2026-bayesian-spatiotemporal-transcriptomics";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+"2026-genetic-constraint-melanogenesis": {
+	id: "2026-genetic-constraint-melanogenesis";
+  collection: "posters";
+  data: InferEntrySchema<"posters">
+};
+};
 "projects": {
 "ai-tools-for-data-analysis": {
 	id: "ai-tools-for-data-analysis";
@@ -351,6 +403,11 @@ declare module 'astro:content' {
 };
 "dog-hair-atlas": {
 	id: "dog-hair-atlas";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"pigmentation-gene-constraint": {
+	id: "pigmentation-gene-constraint";
   collection: "projects";
   data: InferEntrySchema<"projects">
 };

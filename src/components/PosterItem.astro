@@ -1,0 +1,16 @@
+---
+// One poster in a list. Lab members and collaborators in the author list are set in bold.
+import type { Poster, Topic } from "../lib/db";
+import TopicLinks from "./TopicLinks.astro";
+interface Props { poster: Poster; lab: Set<string>; topics?: Topic[]; }
+const { poster, lab, topics } = Astro.props;
+const p = poster.data;
+---
+<li>
+  <div class="paper__authors">
+    {p.authors.map((a, i) => <>{i > 0 && ", "}{lab.has(a) ? <span class="lab">{a}</span> : a}</>)}
+  </div>
+  <div class="paper__title">{p.title}</div>
+  <div class="paper__venue"><em>{p.event}</em>{p.place && `, ${p.place}`}, {p.year}</div>
+  {topics && <TopicLinks ids={p.topics} topics={topics} />}
+</li>

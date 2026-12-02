@@ -1,0 +1,50 @@
+{
+  "$ref": "#/definitions/posters",
+  "definitions": {
+    "posters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "year": {
+          "type": "number"
+        },
+        "order": {
+          "type": "number",
+          "default": 999
+        },
+        "event": {
+          "type": "string"
+        },
+        "place": {
+          "type": "string"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "authors",
+        "year",
+        "event"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
