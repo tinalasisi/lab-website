@@ -237,11 +237,6 @@ declare module 'astro:content' {
   collection: "people";
   data: InferEntrySchema<"people">
 };
-"claire-chen": {
-	id: "claire-chen";
-  collection: "people";
-  data: InferEntrySchema<"people">
-};
 "daniel-promislow": {
 	id: "daniel-promislow";
   collection: "people";
@@ -329,11 +324,6 @@ declare module 'astro:content' {
 };
 "tina-lasisi": {
 	id: "tina-lasisi";
-  collection: "people";
-  data: InferEntrySchema<"people">
-};
-"tom-murdy": {
-	id: "tom-murdy";
   collection: "people";
   data: InferEntrySchema<"people">
 };

@@ -3,5 +3,6 @@ role: "Research associate"
 group: "staff"
 status: "current"
 order: 2
+photo: "/assets/team/abhiraj.jpg"
 topics:
   - "hair-morphology"

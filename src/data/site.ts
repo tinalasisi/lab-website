@@ -17,7 +17,7 @@ export const site = {
 export type ThemeKey = "tools" | "evolution" | "health" | "society";
 
 // The four research themes shown on the home page. Topics sit under them.
-export const themes: { key: ThemeKey; name: string; line: string; image: string; alt: string; position?: string }[] = [
+export const themes: { key: ThemeKey; name: string; line: string; image?: string; alt?: string; position?: string }[] = [
   {
     key: "tools",
     name: "Methods and tools",
@@ -28,17 +28,17 @@ export const themes: { key: ThemeKey; name: string; line: string; image: string;
   },
   {
     key: "evolution",
-    name: "Evolution and genetics",
-    line: "How hair form and pigmentation changed across human populations and other species.",
-    image: "/assets/research/primate-tree.png",
-    alt: "Primate family tree showing how hair development changed across lineages",
+    name: "Hair and skin evolution",
+    line: "How hair form and skin pigmentation evolved, in people and in other species, and what they do in heat and sunlight.",
+    image: "/assets/research/hair-heat.jpg",
+    alt: "A thermal manikin wearing a tightly curled wig and a straight wig",
   },
   {
     key: "health",
-    name: "Hair, skin and health",
-    line: "What these traits do for the body, from heat and sunlight to stress recorded in hair.",
-    image: "/assets/research/hair-heat.jpg",
-    alt: "A thermal manikin wearing a tightly curled wig and a straight wig",
+    name: "Hair and health",
+    line: "Hair as a biological record: what it can tell us about stress and health.",
+    image: "/assets/research/hair-samples.jpg",
+    alt: "Gloved hands holding a sample tube at a lab bench",
   },
   {
     key: "society",
