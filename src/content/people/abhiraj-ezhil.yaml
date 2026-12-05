@@ -7,3 +7,4 @@ order: 2
 photo: "/assets/team/abhiraj.jpg"
 topics:
   - "hair-morphology"
+bio: "Develops automated tools for quantitative analysis of hair cross-sections. He builds fibermorph, a Python package that combines segmentation, feature extraction and machine learning to characterize hair morphology at high speed for anthropological and forensic work."
