@@ -1,7 +1,8 @@
-name: "Michael Li"
+name: "Xiaoyang Li"
 role: "Undergraduate researcher, Data Science and Mathematics"
 group: "undergrad"
 status: "current"
 order: 8
 photo: "/assets/team/michael.jpg"
 topics: ["forensic-dna"]
+bio: "Develops interactive simulation tools that model how fertility patterns shape the number of living relatives a person has, using U.S. census data. These kin-count estimates show how many of a person's relatives might be in a forensic DNA database, which determines how far familial searching reaches and how unevenly different populations are exposed to it."

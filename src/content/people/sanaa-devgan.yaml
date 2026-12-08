@@ -5,3 +5,4 @@ status: "current"
 order: 5
 photo: "/assets/team/sanaa.jpg"
 topics: ["hair-biomarkers"]
+bio: "Processed 400 hair samples, from washing and pulverizing to weighing and imaging, to build the biomarker dataset for a study of water insecurity in Mexico City, and analyzed the survey and hair cortisol data in R. Now helps compare methods for measuring cortisol and biological variation in hair and skin samples."
