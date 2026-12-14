@@ -183,6 +183,8 @@ a.paper__title:hover { color: var(--s-accent); }
 /* ---------- Join strip, buttons, footer ---------- */
 .strip { margin-top: 44px; background: var(--s-soft); }
 .strip__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 24px; }
+.strip__in--sub { padding-top: 0; }
+.strip__in--sub p { font-family: var(--font-body); font-weight: 400; font-size: 16px; color: var(--s-strong); }
 .strip p { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--s-head); }
 .btn { display: inline-block; font-family: var(--font-ui); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; padding: 12px 22px; border-radius: 8px; background: var(--s-btn); color: var(--s-btn-text); }
 .btn:hover { color: var(--s-btn-text); text-decoration: none; filter: brightness(1.08); }
