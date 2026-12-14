@@ -1,0 +1,26 @@
+---
+// Take part in our research: one sign-up list for people who want to hear about studies they could join.
+// General on purpose; see the note on takePart in src/data/site.ts.
+import Base from "../layouts/Base.astro";
+import { takePart } from "../data/site";
+---
+<Base title={takePart.title} description={takePart.lead}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{takePart.title}</h1>
+      <p class="lead">{takePart.lead}</p>
+    </header>
+    <section class="sec">
+      <div class="form-note">
+        <div>
+          <h2 class="h">Sign-up list</h2>
+          <p>{takePart.privacy}</p>
+        </div>
+        {takePart.form.url && <a class="btn" href={takePart.form.url} rel="noopener">{takePart.form.label}</a>}
+      </div>
+    </section>
+    <section class="sec">
+      <p class="prose">If you would like to work in the lab rather than take part in a study, see <a href="/join/">Work with us</a>.</p>
+    </section>
+  </div>
+</Base>

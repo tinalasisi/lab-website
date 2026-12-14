@@ -93,6 +93,20 @@ export const interestForm = {
   text: "If you would like to work with the lab, the first step is the research interest form. Tell us your background and, in your own words, what you would like to work on. Please use the form rather than email. We review submissions regularly and reach out when an opportunity matches.",
 };
 
+// "Take part in our research": a sign-up list for people who want to hear about studies they could join.
+// The form and its list live in the Lasisi Labs Google Workspace. Kept general on purpose: U-M guidance says text
+// about one specific study (eligibility, procedures, payment) needs IRB approval before it is posted.
+export const takePart = {
+  title: "Take part in our research",
+  lead: "The Lasisi Lab studies human biological variation, mostly the genetics of hair and skin. Some of our studies need volunteers. If you would like to hear when there is a study you could take part in, join the sign-up list.",
+  privacy: "We use your email only to tell you about research opportunities in the lab. We do not share it or use it for anything else. Signing up does not commit you to taking part, and you can ask to be removed from the list at any time.",
+  form: {
+    // Leave url empty to hide the button. Publish the form before this goes live.
+    url: "https://docs.google.com/forms/d/1A6rQ305XRMPZW1kUvg4f6S4a1cGOONmpSxEAKaDPcPg/viewform",
+    label: "Join the sign-up list",
+  },
+};
+
 export const groupLabels: Record<string, string> = {
   pi: "Principal investigator",
   postdoc: "Postdoctoral researcher",
