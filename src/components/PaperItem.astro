@@ -5,7 +5,7 @@ import TopicLinks from "./TopicLinks.astro";
 interface Props { paper: Paper; lab: Set<string>; topics?: Topic[]; }
 const { paper, lab, topics } = Astro.props;
 const p = paper.data;
-const kind = { article: "", commentary: "Commentary", chapter: "Book chapter", statement: "Statement" }[p.kind];
+const kind = { article: "", commentary: "Commentary", chapter: "Book chapter", statement: "Statement", preprint: "Preprint" }[p.kind];
 ---
 <li>
   <div class="paper__authors">
